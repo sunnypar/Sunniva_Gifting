@@ -79,6 +79,7 @@
   .hero-media{position:relative}
   .hero-media .main{aspect-ratio:4/5;border-radius:4px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(184,153,92,.4)}
   .hero-media .mini{position:absolute;width:38%;aspect-ratio:1;border-radius:4px;overflow:hidden;border:5px solid var(--ivory);box-shadow:var(--shadow);bottom:-20px;left:-24px}
+<<<<<<< HEAD
   /* hanging gift price-tag */
   .ptag{position:absolute;top:2px;right:8px;z-index:5;transform:rotate(5deg);transform-origin:top center;animation:ptagSwing 4s ease-in-out infinite}
   .ptag .str{position:absolute;left:50%;bottom:100%;width:2px;height:26px;background:linear-gradient(var(--gold),rgba(184,153,92,.4));transform:translateX(-50%) rotate(-16deg);transform-origin:bottom}
@@ -88,6 +89,10 @@
   .ptag .price{display:block;font-family:'Jost',system-ui,sans-serif;font-weight:600;font-size:1.75rem;letter-spacing:.01em;color:#fff;margin:.12rem 0 .14rem;text-shadow:0 1px 6px rgba(0,0,0,.28);line-height:1}
   .ptag .bot{display:block;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:#f6e9e5;font-weight:500}
   @keyframes ptagSwing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(7deg)}}
+=======
+  .badge{position:absolute;top:-14px;right:-10px;background:var(--ivory);color:var(--red);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;box-shadow:var(--shadow);border:1px solid var(--gold)}
+  .badge b{font-family:'Playfair Display';font-size:1.5rem;display:block;letter-spacing:0}
+>>>>>>> 3fef6b82b602c56d4f8a8690cef122a89ce534c2
 
   .strip{background:var(--red);color:var(--blush)}
   .strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-around;gap:1rem;padding:1rem 0;text-align:center}
@@ -348,7 +353,11 @@
     <div class="hero-media">
       <div class="main ph"><img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?w=800&q=80" alt="Surprise gift box" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()"></div>
       <div class="mini ph"><img src="https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?w=400&q=80" alt="Scented candle" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()"></div>
+<<<<<<< HEAD
       <div class="ptag"><span class="str"></span><div class="card"><span class="hole"></span><span class="top">Every box</span><span class="price">₹499</span><span class="bot">&amp; under</span></div></div>
+=======
+      <div class="badge">Every box<b>₹499</b>&amp; under</div>
+>>>>>>> 3fef6b82b602c56d4f8a8690cef122a89ce534c2
     </div>
   </div>
 </section>
@@ -844,10 +853,17 @@
     document.getElementById('dAddr').textContent=addrText;
     document.getElementById('dDelCharge').textContent=d.charge?fmt(d.charge):'Free';
     document.getElementById('dTotal').textContent=fmt(total);
+<<<<<<< HEAD
     // the surprise is decided ONLY by opening the magic box; if never opened, mark it
     const opened=currentSurprise!==null;
     const surprise=opened?currentSurprise:'No tap to surprise';
     document.getElementById('dItems').textContent=opened?'🎁 1 mystery surprise gift':'No tap to surprise';
+=======
+    // the gift on the order = the item the magic box revealed; if the box was never
+    // opened, pick one fresh now so the owner always knows what to pack
+    const surprise=currentSurprise||SURPRISES[Math.floor(Math.random()*SURPRISES.length)];
+    document.getElementById('dItems').textContent='🎁 1 mystery surprise gift';
+>>>>>>> 3fef6b82b602c56d4f8a8690cef122a89ce534c2
     // save the order so the owner has a record + optional auto-email
     const order={id,box,price:PRICES[box],qty,gift:surprise,deliveryMode:d.mode,deliveryArea:d.area,deliveryCharge:d.charge,subtotal:sub,total,name,mobile,addr:addrText,at:new Date().toLocaleString('en-IN')};
     try{const arr=JSON.parse(localStorage.getItem('sunniva_orders')||'[]');arr.push(order);localStorage.setItem('sunniva_orders',JSON.stringify(arr));}catch(e){}
@@ -856,7 +872,11 @@
       '🎁 New Sunniva Order',
       'Order ID: '+id,
       'Box: '+box,
+<<<<<<< HEAD
       (opened?'Surprise item: 🎁 '+surprise+' (1 item)':'Surprise item: ⚠️ No tap to surprise (customer did not open the box)'),
+=======
+      'Surprise item: 🎁 '+surprise+' (1 item)',
+>>>>>>> 3fef6b82b602c56d4f8a8690cef122a89ce534c2
       'Qty: '+qty,
       'Boxes subtotal: '+fmt(sub),
       '— — —',
